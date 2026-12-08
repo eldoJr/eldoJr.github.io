@@ -10,7 +10,7 @@ export const site = {
     { href: "/about", label: "ABOUT", note: "The practice" },
     { href: "/contact", label: "CONTACT", note: "Start a conversation" },
   ],
-  disciplines: ["Web apps", "CMS-driven galleries", "APIs", "Design systems", "Lead capture"],
+  disciplines: ["UI/UX Design", "iOS", "Android", "Web", "AI"],
   signature: "STUDIOBENCH\nFULL-STACK DEVELOPMENT",
   /** One line per headline phrase; the poster shows the line for the phrase parked in it. */
   posterCopy: [

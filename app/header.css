@@ -14,19 +14,27 @@
 
 /* ---------- Brand mark ---------- */
 .brand-mark { display: inline-flex; color: inherit; }
-.brand-mark--horizontal { align-items: flex-end; gap: 18px; }
-.brand-symbol { display: block; flex: none; width: 64px; height: auto; overflow: visible; }
+.brand-mark--horizontal { align-items: flex-end; gap: 14px; }
+.brand-symbol { display: block; flex: none; width: 34px; height: auto; overflow: visible; }
+/* Side faces carry full ink; the bar fronts sit a step lighter so the extrusion reads. */
+.brand-symbol .brand-bar { opacity: .8; }
 .brand-wordmark {
   display: flex; flex-direction: column; align-items: flex-start; width: max-content;
   padding-bottom: .08rem;
   font: 300 9px/1.35 var(--font-mono), ui-monospace, monospace;
   letter-spacing: .12em; white-space: nowrap;
 }
-.site-header > a .brand-symbol path {
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: brand-draw 1.25s cubic-bezier(.22, 1, .36, 1) both;
-}
-@keyframes brand-draw { to { stroke-dashoffset: 0; } }
+/* Header entrance: the side face rises, then each bar extends to the right. */
+.site-header > a .brand-symbol path { transform-box: fill-box; }
+.site-header > a .brand-face { transform-origin: 50% 100%; animation: brand-face .55s cubic-bezier(.22, 1, .36, 1) both; }
+.site-header > a .brand-bar { transform-origin: 0 50%; animation: brand-bar .8s cubic-bezier(.22, 1, .36, 1) both; }
+.site-header > a .brand-face:nth-of-type(2) { animation-delay: .06s; }
+.site-header > a .brand-face:nth-of-type(3) { animation-delay: .12s; }
+.site-header > a .brand-bar:nth-of-type(4) { animation-delay: .22s; }
+.site-header > a .brand-bar:nth-of-type(5) { animation-delay: .32s; }
+.site-header > a .brand-bar:nth-of-type(6) { animation-delay: .42s; }
+@keyframes brand-face { from { opacity: 0; transform: translateY(18%); } }
+@keyframes brand-bar { from { transform: scaleX(0); } }
 
 /* ---------- Header bar ---------- */
 .site-header {
@@ -167,7 +175,7 @@ dialog.menu[data-keyboard="true"] :is(button, a):focus-visible { outline: 1px so
   .menu-trigger { --gap: 8px; gap: 8px; font-size: 9px; letter-spacing: .12em; }
   .menu-sign { width: 26px; height: 26px; }
   .menu-sign i { width: 10px; }
-  .brand-symbol { width: 54px; }
+  .brand-symbol { width: 30px; }
   .menu-masthead { gap: 16px; padding: 20px 7%; }
   .menu-masthead > a { width: 166px; }
   .menu-content { padding: 20px 7%; }
@@ -192,5 +200,5 @@ dialog.menu[data-keyboard="true"] :is(button, a):focus-visible { outline: 1px so
 }
 @media (prefers-reduced-motion: reduce) {
   .site-header, .menu-trigger *, .menu-label::before { transition: none !important; }
-  .site-header > a .brand-symbol path { animation: none; stroke-dashoffset: 0; }
+  .site-header > a .brand-symbol path { animation: none; }
 }

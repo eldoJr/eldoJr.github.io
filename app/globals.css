@@ -36,12 +36,7 @@ body {
   position: relative; overflow: hidden; isolation: isolate;
 }
 .formation-note { margin: 0 0 1.7rem; max-width: 32rem; font-size: .75rem; font-weight: 300; letter-spacing: .1em; text-transform: uppercase; }
-.formation-layout { display: grid; grid-template-columns: 1.35rem minmax(0, 1fr); column-gap: clamp(1rem, 2vw, 2.5rem); align-items: stretch; }
-.formation-rail {
-  writing-mode: vertical-rl; transform: rotate(180deg);
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0;
-  font-size: .6rem; font-weight: 300; line-height: 1.4; letter-spacing: .035em; white-space: nowrap;
-}
+.formation-layout { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
 .formation-motion { min-width: 0; padding: 16px; }
 .formation-rule { flex: none; width: 100%; height: 0; margin: 1.25rem 0 0; border: 0; border-top: 1px solid var(--line); }
 
@@ -60,8 +55,6 @@ body {
 @media (max-width: 760px) {
   .formation { min-height: 0; padding-top: 1.4rem; padding-bottom: 2rem; }
   .formation-note { max-width: none; margin-bottom: .5rem; font-size: .62rem; }
-  .formation-layout { grid-template-columns: 1rem minmax(0, 1fr); gap: .75rem; }
-  .formation-rail { gap: .5rem; padding: .75rem 0; font-size: .5rem; letter-spacing: 0; }
   .train-title { height: clamp(320px, 52svh, 580px); }
   .train-fallback { font-size: clamp(2.5rem, 16vw, 7rem); }
 }

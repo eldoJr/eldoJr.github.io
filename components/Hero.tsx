@@ -6,14 +6,9 @@ export function Hero() {
   return (
     <section className="formation" aria-labelledby="hero-title">
       <p className="formation-note">
-        <DecodeText text={site.disciplines.join(" · ")} />
+        <DecodeText text={site.disciplines.join(" / ")} />
       </p>
       <div className="formation-layout">
-        <aside className="formation-rail" aria-label="Practice details">
-          <span>STUDIOBENCH</span>
-          <span>FULL-STACK DEVELOPMENT</span>
-          <span>REMOTE / WORLDWIDE</span>
-        </aside>
         <div className="formation-motion">
           <div className="train-title">
             <h1 id="hero-title" className="train-fallback">

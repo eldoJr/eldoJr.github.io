@@ -1,16 +1,19 @@
 import { DecodeText } from "./DecodeText";
 
-/** Original mark: a bench seen from the side (back, seat, two legs). */
+/**
+ * The mark: an extruded “E”. Three bars, the outer two cut on a bevel, with a darker side face
+ * on the left that the gaps cut through at an angle. Drawn on a 100×100 grid; shared with app/icon.svg.
+ */
+export const BRAND_FACES = ["M0 20 20 0v30L0 38Z", "M0 43l20-8v30L0 57Z", "M0 62l20 8v30L0 80Z"];
+export const BRAND_BARS = ["M20 0h67l13 30H20Z", "M20 35h50v30H20Z", "M20 70h80l-13 30H20Z"];
 export function BrandSymbol({ className = "" }: { className?: string }) {
   return (
-    <svg className={`brand-symbol ${className}`} viewBox="0 0 88 48" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square" strokeLinejoin="miter">
-      <path pathLength={1} d="M4 6V26H84" />
-      <path pathLength={1} d="M16 26V44" />
-      <path pathLength={1} d="M72 26V44" />
+    <svg className={`brand-symbol ${className}`} viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
+      {BRAND_FACES.map((d) => <path key={d} className="brand-face" d={d} />)}
+      {BRAND_BARS.map((d) => <path key={d} className="brand-bar" d={d} />)}
     </svg>
   );
 }
-
 export function BrandMark({ decode = false, className = "" }: { decode?: boolean; className?: string }) {
   return (
     <span className={`brand-mark brand-mark--horizontal ${className}`} aria-label="StudioBench">

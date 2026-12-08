@@ -288,7 +288,7 @@
 .project-view .edition-liner-note > div { margin-top: 25px; font: 400 clamp(26px, 3vw, 43px)/1.15 var(--serif); letter-spacing: -.03em; color: var(--accent); }
 .project-view .edition-title-foot { padding-top: 16px; border-top: 1px solid var(--rule); }
 .project-view .edition-title-mark { display: block; }
-.project-view .edition-title-mark .brand-symbol { width: 42px; }
+.project-view .edition-title-mark .brand-symbol { width: 30px; }
 .project-view .edition-primary-image { width: calc(100% - 2 * var(--inset)); margin: clamp(28px, 4vw, 56px) auto; }
 .project-view .edition-primary-image > img { display: block; width: 100%; height: auto; max-height: 82svh; object-fit: contain; }
 

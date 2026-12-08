@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112">
+  <style>
+    path { fill: #090909; }
+    .bar { opacity: .8; }
+    @media (prefers-color-scheme: dark) { path { fill: #f1f1ee; } }
+  </style>
+  <path d="M0 20 20 0v30L0 38Z"/><path d="M0 43l20-8v30L0 57Z"/><path d="M0 62l20 8v30L0 80Z"/>
+  <path class="bar" d="M20 0h67l13 30H20Z"/><path class="bar" d="M20 35h50v30H20Z"/><path class="bar" d="M20 70h80l-13 30H20Z"/>
+</svg>

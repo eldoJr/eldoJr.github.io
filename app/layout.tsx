@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Source_Code_Pro } from "next/font/google";
 import { Header } from "../components/Header";
 import "./globals.css";
@@ -6,7 +6,14 @@ import "./header.css";
 
 const mono = Source_Code_Pro({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
 export const metadata: Metadata = {
+  applicationName: "StudioBench",
   title: "StudioBench",
   description: "StudioBench is an independent full-stack practice building portfolios, CMS-driven galleries and lead-capture systems.",
 };

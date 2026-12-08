@@ -132,7 +132,7 @@ body:has(.contact-page) { overflow: clip visible; }
   font: 300 .6875rem/1.7 var(--letter-mono); letter-spacing: .04em;
 }
 .sheet-head strong { font-weight: 400; }
-.sheet-head .brand-symbol { flex-shrink: 0; width: 54px; height: auto; margin-top: 3px; }
+.sheet-head .brand-symbol { flex-shrink: 0; width: 36px; height: auto; margin-top: 3px; }
 .subject-line {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
   margin: 1.3rem 0 2.1rem;
@@ -353,7 +353,7 @@ body:has(.contact-page) { overflow: clip visible; }
   .sheet,
   .receipt { padding: 1.4rem; }
   .sheet-head { gap: 1rem; padding-bottom: 1.2rem; font-size: .625rem; }
-  .sheet-head .brand-symbol { width: 42px; }
+  .sheet-head .brand-symbol { width: 30px; }
   .subject-line { margin: 1.1rem 0 1.7rem; font-size: .5625rem; }
   .salutation { font-size: 1.55rem; }
   .message { min-height: 12rem; max-height: 25rem; font-size: 1.3rem; line-height: 1.55; }
