@@ -26,16 +26,18 @@ function remember(key: string) {
  * flicker just ahead of the settled edge. Runs once per session per text, and not at all
  * with reduced motion. Screen readers get the plain text.
  */
-export function DecodeText({ text, duration = 420, className = "" }: { text: string; duration?: number; className?: string }) {
+export function DecodeText({ text, duration = 420, className = "", replay = false }: { text: string; duration?: number; className?: string; replay?: boolean }) {
   const root = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = root.current!;
     const key = `${duration}:${text}`;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || seen().has(key)) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || (!replay && seen().has(key))) return;
 
     const cells = Array.from(el.querySelectorAll<HTMLElement>("[data-cell]"));
     const n = cells.length;
+    // Cells are reused when the text changes, so clear the previous run's state.
+    cells.forEach((c) => { delete c.dataset.settled; (c.lastElementChild as HTMLElement).textContent = ""; });
     el.dataset.decode = "waiting";
     let timer = 0;
     let done = false;
@@ -51,7 +53,7 @@ export function DecodeText({ text, duration = 420, className = "" }: { text: str
     };
 
     const run = () => {
-      remember(key);
+      if (!replay) remember(key);
       el.dataset.decode = "running";
       const start = performance.now();
       const step = () => {
@@ -81,14 +83,15 @@ export function DecodeText({ text, duration = 420, className = "" }: { text: str
         io.disconnect();
         document.fonts.ready.then(() => !done && run());
       },
-      { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
+      // Replays react to a change on screen, so any visible part is enough to start.
+      replay ? { threshold: 0 } : { threshold: 0.1, rootMargin: "0px 0px -5% 0px" },
     );
     io.observe(el);
     return () => {
       io.disconnect();
       if (!done) finish();
     };
-  }, [text, duration]);
+  }, [text, duration, replay]);
 
   let index = 0;
   return (

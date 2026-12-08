@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Collection: the poster card, the doorway transition and the 3D room
+   ========================================================================== */
+
+/* ---------- Poster card on the About stage ---------- */
+.af-card.recognition-poster { width: clamp(118px, 13vw, 175px); container-type: inline-size; }
+.af-card.recognition-poster .af-print {
+  position: relative; display: block; aspect-ratio: 500 / 660; padding: 0; overflow: hidden;
+  color: #eae8dc; background: #20231f; border: 1px solid #5b6053;
+}
+.recognition-poster .portal-edition {
+  position: absolute; top: 7%; left: 8%; right: 8%; z-index: 3; display: flex; justify-content: space-between;
+  font: 300 4.4cqw/1.2 var(--mono); letter-spacing: .07em;
+}
+.recognition-poster .portal-breath { position: absolute; inset: 20% 18% 23%; pointer-events: none; }
+.recognition-poster .portal-slit {
+  position: absolute; top: 2%; bottom: 2%; left: 57%; width: 1.5%; min-width: 1px; opacity: .64;
+  background: linear-gradient(#dedfc155, #fff6d5 13%, #fffbe8 52%, #e9e0b7 90%, #dcd5ac44);
+  box-shadow: -1px 0 #ffffff0c, 1px 0 #0008;
+  animation: collection-breath 4.8s ease-in-out infinite;
+}
+.recognition-poster .portal-halo {
+  position: absolute; inset: -4% 16% -4% 32%; opacity: .4;
+  background: radial-gradient(ellipse at 51% 50%, #f4e5b63d 0%, #e6d29d14 32%, #e6d29d00 72%);
+  animation: collection-halo 4.8s ease-in-out infinite;
+}
+.recognition-poster .portal-title { position: absolute; bottom: 8%; left: 8%; font: 300 5.2cqw/1.25 var(--mono); letter-spacing: .08em; }
+.recognition-poster .portal-title small { display: block; margin-top: 1.7cqw; font-size: 3.4cqw; letter-spacing: .13em; color: #b4b8a9; }
+@keyframes collection-breath { 0%, 100% { opacity: .32; } 50% { opacity: .94; } }
+@keyframes collection-halo { 0%, 100% { opacity: .16; } 50% { opacity: .8; } }
+html:has(.recognition-dialog[open]) .recognition-poster :is(.portal-slit, .portal-halo) { visibility: hidden; animation-play-state: paused; }
+html:has(.af-reader[open]) .recognition-poster :is(.portal-slit, .portal-halo) { animation-play-state: paused; }
+
+/* ---------- Dialog and doorway ---------- */
+.recognition-dialog {
+  --threshold-light: #f1e3bd;
+  position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
+  overflow: hidden; overscroll-behavior: contain; border: 0; background: transparent; color: #e5e3d9; cursor: auto;
+  font: 300 16px/1.5 var(--font-mono), monospace;
+}
+.recognition-dialog::backdrop { background: transparent; overflow: hidden; overscroll-behavior: contain; }
+.recognition-dialog button { padding: 0; color: inherit; font: inherit; background: none; border: 0; cursor: pointer; }
+.recognition-dialog button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.recognition-dialog [hidden] { display: none !important; }
+.collection-threshold, .collection-view { position: absolute; inset: 0; }
+.collection-threshold { opacity: 0; background: radial-gradient(at 57% 44%, #3b3e32 0%, #252920 48%, #1c201a 100%); }
+.collection-threshold::after {
+  content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none; background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.collection-view { opacity: 0; pointer-events: none; }
+.collection-view > .museum { transition: transform 1s; }
+.recognition-dialog[data-phase="exiting"] .collection-view > .museum { transform: scale(.975); }
+.recognition-dialog[data-phase="inside"] .collection-view { pointer-events: auto; }
+.collection-reveal, .collection-light { position: absolute; opacity: 0; pointer-events: none; transform-origin: 50%; }
+.collection-reveal {
+  border-left: 1px solid #cbd0b528; border-right: 1px solid #080b0780;
+  box-shadow: inset 22px 0 18px -9px #080c09d9, inset -8px 0 12px -8px #f5ecc499, inset 0 12px 16px -11px #050805b3, inset 0 -2px 2px #c7c7a929;
+}
+.collection-light {
+  background: linear-gradient(180deg, transparent, var(--threshold-light) 17%, #fff6dc 52%, var(--threshold-light) 87%, transparent);
+  box-shadow: 0 0 20px 3px color-mix(in srgb, var(--threshold-light) 17%, transparent);
+}
+.collection-light span {
+  position: absolute; inset: -5% -34px; opacity: .16;
+  background: radial-gradient(ellipse, var(--threshold-light), transparent 69%);
+  animation: collection-halo 4.8s ease-in-out infinite;
+}
+.recognition-dialog[data-phase="entering"] .collection-light span { animation: none; }
+.recognition-dialog[data-phase="inside"] :is(.collection-reveal, .collection-light) { display: none; }
+.collection-cancel {
+  position: absolute; z-index: 2; left: max(24px, env(safe-area-inset-left)); bottom: max(26px, env(safe-area-inset-bottom));
+  padding: 12px 0 !important; color: #d6d8c9 !important; opacity: .75; font: 11px/1.4 var(--font-mono), monospace !important; letter-spacing: .08em;
+}
+.collection-cancel:is(:hover, :focus-visible) { opacity: 1; }
+.recognition-dialog[data-phase="inside"] .collection-cancel, .recognition-dialog[data-phase="exiting"] .collection-cancel { visibility: hidden; }
+.collection-wait { position: absolute; bottom: 82px; left: 24px; right: 24px; visibility: hidden; text-align: center; font: 11px/1.5 var(--font-mono), monospace; letter-spacing: .06em; }
+.recognition-dialog[data-delayed="true"][data-phase="waiting"] .collection-wait { visibility: visible; }
+.collection-posters { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+
+/* ---------- Room ---------- */
+#room.museum {
+  --ink: #e5e3db;
+  position: relative; display: grid; grid-template-rows: 60px minmax(280px, 1fr); height: 100dvh; min-height: 480px;
+  overflow: hidden; isolation: isolate; outline: none; color: var(--ink); background: #252822;
+}
+.museum-header { grid-row: 1; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 4.5vw; }
+.museum-home { display: flex; align-items: center; min-width: 0; min-height: 44px; }
+.museum-sign { display: flex; align-items: center; white-space: nowrap; }
+.collection-name { font: 400 25px/1 Georgia, serif; letter-spacing: -.035em; white-space: nowrap; }
+#backToGallery { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; letter-spacing: .05em; white-space: nowrap; }
+.museum-actions { display: flex; align-items: center; gap: 30px; }
+.museum-actions button { min-height: 44px; padding: 0 3px; font-size: 13px; white-space: nowrap; }
+.museum button:disabled { opacity: .3; cursor: default; }
+.museum-edition {
+  position: absolute; top: 82px; right: 4.5vw; z-index: 2; margin: 0; pointer-events: none; text-align: right;
+  font-size: 11px; line-height: 1.9; text-shadow: 0 2px 14px #0009;
+  opacity: 0; visibility: hidden; transform: translateY(-5px); transition: opacity 260ms, transform 260ms, visibility 260ms;
+}
+.museum-edition span { color: #c5c8bc; letter-spacing: .08em; }
+#awardOrganization { color: var(--ink); letter-spacing: 0; }
+.museum.is-close .museum-edition { opacity: 1; visibility: visible; transform: none; transition-delay: 450ms; }
+.gallery-space { grid-row: 2; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: linear-gradient(#36392f, #99988b 52%, #93958f); }
+.gallery-space::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 60px 60px -45px #000b, inset 0 -35px 55px -45px #0009; }
+#museumCanvas {
+  display: block; width: 100%; height: 100%; outline: none; cursor: default;
+  touch-action: none; overscroll-behavior: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#museumCanvas:active { cursor: grabbing; }
+.museum.is-close #museumCanvas { cursor: zoom-out; }
+
+#galleryFallback {
+  position: absolute; inset: 0; display: flex; align-items: center; gap: 5vw; padding: 110px 7vw 70px;
+  overflow: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; background: #55594d;
+}
+.fallback-piece { flex: 1; min-width: 0; scroll-snap-align: center; }
+.fallback-piece img { display: block; width: 100%; max-height: 65svh; object-fit: contain; box-shadow: 4px 10px 20px #0004; }
+.fallback-piece span { display: block; margin-top: 14px; font-size: 12px; }
+
+.museum-access:focus-within {
+  clip: auto; width: auto; height: auto; inset: auto 5vw 24px; margin: 0; padding: 10px 16px; z-index: 10;
+  display: flex; gap: 16px; color: #eee; background: #252822;
+}
+.museum-access button { min-height: 44px; font-size: 13px; }
+
+.gallery-step { display: none; }
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .gallery-step {
+    position: absolute; top: 53%; z-index: 3; display: grid; place-items: center; width: 52px; height: 64px;
+    transform: translateY(-50%); color: #fffdf2 !important; opacity: .65; filter: drop-shadow(0 1px 3px #0009); transition: opacity 180ms;
+  }
+  .gallery-prev { left: 1.5vw; }
+  .gallery-next { right: 1.5vw; }
+  .gallery-step svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .gallery-step:is(:hover, :focus-visible) { opacity: 1; }
+  .museum .gallery-step:disabled { opacity: 0; pointer-events: none; }
+  .museum.is-fallback .gallery-step { display: none; }
+}
+
+/* Viewfinder cursor */
+.museum-cursor { position: absolute; top: 0; left: 0; z-index: 5; display: none; width: 0; height: 0; color: #fffdf3; pointer-events: none; }
+.cursor-press { position: absolute; top: -20px; left: -16px; width: 32px; height: 40px; transform-origin: center; transition: transform 130ms ease-out; }
+.cursor-corners { display: block; width: 32px; height: 40px; overflow: visible; animation: cursor-breathe 3.2s ease-in-out infinite; }
+.cursor-corners path { fill: none; stroke: currentColor; stroke-width: 1; }
+.cursor-corners .cursor-outline { stroke: #20231f; stroke-opacity: .65; stroke-width: 3; stroke-linejoin: round; }
+.cursor-dot { position: absolute; top: -1px; left: -1px; width: 2px; height: 2px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1px #20231fa6; }
+.museum-cursor.is-pressed .cursor-press { transform: scale(.86); }
+@keyframes cursor-breathe { 0%, 100% { transform: scale(.96); } 50% { transform: scale(1.07); } }
+/* Show the viewfinder only for a fine pointer; declared after the base rule so it wins. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .museum-cursor:not([hidden]) { display: block; }
+  #room #museumCanvas.has-live-cursor, #room #museumCanvas.has-live-cursor:active { cursor: none; }
+}
+
+/* The room settles before its navigation appears. */
+.museum-header, .gallery-step { transition: opacity .35s ease; }
+.is-arriving :is(.museum-header, .museum-edition, .gallery-step) { opacity: 0 !important; pointer-events: none; }
+
+@media (max-width: 760px) {
+  #room.museum { grid-template-rows: 56px minmax(260px, 1fr); min-height: 440px; }
+  .museum-header { gap: 8px; margin: 0 5vw; }
+  .collection-name { font-size: 21px; }
+  .museum-actions { gap: 12px; }
+  .museum-actions button { font-size: 12px; }
+  #backToGallery { gap: 7px; font-size: 12px; }
+  .museum-edition { top: 74px; right: 5vw; font-size: 8px; }
+  .museum-edition span { letter-spacing: 0; }
+  #galleryFallback { gap: 14vw; padding: 80px 16vw 45px; }
+  .fallback-piece { flex: 0 0 68vw; }
+  .af-card.recognition-poster { width: clamp(80px, 23vw, 118px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recognition-poster :is(.portal-slit, .portal-halo), .collection-light span, .cursor-corners { animation: none; }
+  .recognition-poster .portal-slit { opacity: .68; }
+  .recognition-poster .portal-halo { opacity: .38; }
+  .collection-view > .museum, .museum-edition, .museum-header, .gallery-step, .cursor-press { transition: none !important; }
+  .recognition-dialog[data-phase="exiting"] .collection-view > .museum { transform: none; }
+}

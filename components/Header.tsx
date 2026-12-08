@@ -113,6 +113,15 @@ export function Header() {
   };
   const close = () => setExpanded(false);
 
+  // Pages with their own header (the work reader) can ask for the menu.
+  const openRef = useRef(open);
+  openRef.current = open;
+  useEffect(() => {
+    const onRequest = () => openRef.current();
+    window.addEventListener("sb:open-menu", onRequest);
+    return () => window.removeEventListener("sb:open-menu", onRequest);
+  }, []);
+
   const choose = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
