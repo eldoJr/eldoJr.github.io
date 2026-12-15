@@ -5,7 +5,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { DecodeText } from "../DecodeText";
 import { BrandSymbol } from "../BrandMark";
 import { TOPICS, copy, steps, topicLabel, validate, type FieldErrors, type Topic } from "../../lib/contact";
-import { loadRecaptcha, recaptchaEnabled, recaptchaToken } from "../../lib/recaptcha";
+import { loadRecaptcha, recaptchaEnabled } from "../../lib/recaptcha";
+import { sendNote } from "../../lib/sendNote";
 
 type Status = "draft" | "sending" | "collected" | "sent" | "error";
 type Field = "message" | "name" | "email" | "phone";
@@ -96,19 +97,12 @@ export function Letter() {
     setStatus("sending");
     const timeout = window.setTimeout(() => ctrl.abort(), 20000);
     try {
-      const token = await recaptchaToken("contact").catch(() => "");
       const botcheck = (form.elements.namedItem("botcheck") as HTMLInputElement).checked;
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...checked.value, token, botcheck, startedAt: startedAt.current }),
-        signal: ctrl.signal,
-      });
-      const data = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: FieldErrors } | null;
+      const data = await sendNote({ ...checked.value, botcheck, startedAt: startedAt.current }, ctrl.signal);
       if (pending.current !== ctrl) return;
-      if (!res.ok || !data?.ok) {
-        if (data?.fields) setErrors(data.fields);
-        setFailure(data?.error || copy.error);
+      if (!data.ok) {
+        if (data.fields) setErrors(data.fields);
+        setFailure(data.error || copy.error);
         setStatus("error");
         return;
       }
