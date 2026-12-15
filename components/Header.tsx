@@ -58,7 +58,8 @@ function Trigger({ open, label, onClick, triggerRef, autoFocus }: {
 }
 
 export function Header() {
-  const pathname = usePathname();
+  // The static export uses trailing slashes (/about/); compare routes without them.
+  const pathname = (usePathname() || "/").replace(/(.)\/+$/, "$1");
   const router = useRouter();
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
