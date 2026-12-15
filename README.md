@@ -88,7 +88,3 @@ components/   header and menu, hero, decode text, work shelf and reader, about c
 lib/          content, animation timing (train, menu), the collection engine, the three.js museum
 public/       project images, the portrait, icons
 ```
-
-## Credits
-
-The layout and motion are modelled on [Edison Fang Workshop](https://edisonfangworkshop.com/). All content, the brand and the logo belong to StudioBench and Eldo Jr.
